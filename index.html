@@ -1,0 +1,29 @@
+function updateDisplay() {
+  const min = Math.floor(seconds / 60);
+  const sec = seconds % 60;
+  document.getElementById("timer").textContent =
+    String(min).padStart(2, "0") + ":" +
+    String(sec).padStart(2, "0");
+}
+
+function startTimer() {
+  if (interval) return;
+  document.getElementById("status").textContent = "Focus time!";
+  interval = setInterval(() => {
+    seconds--;
+    updateDisplay();
+    if (seconds <= 0) {
+      clearInterval(interval);
+      interval = null;
+      document.getElementById("status").textContent = "Session completed!";
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(interval);
+  interval = null;
+  seconds = 1500;
+  updateDisplay();
+  document.getElementById("status").textContent = "Ready to focus?";
+}
